@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f6f8">
+<meta name="description" content="Salt City FC: log 2v2 matches, see the pair leaderboard, and run match nights with your squad.">
+<title>Salt City FC</title>
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/screens.css">
+<script>
+  /* Apply the saved theme before first paint so dark mode doesn't flash. */
+  (function () { try { var v = localStorage.getItem('scfc-theme') || 'system';
+    var d = v === 'dark' || (v === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.setAttribute('data-theme', d ? 'dark' : 'light'); } catch (e) {} })();
+</script>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+<noscript>Salt City FC needs JavaScript to run.</noscript>
+<script src="js/config.js"></script>
+<script src="js/vendor/supabase.js"></script>
+<script src="js/data.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/actions.js"></script>
+<script src="js/app.js"></script>
+<script src="js/screens/home.js"></script>
+<script src="js/screens/auth.js"></script>
+</body>
+</html>
