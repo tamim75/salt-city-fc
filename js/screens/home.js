@@ -105,6 +105,7 @@ function rankRow(s, mine) {
   </a>`;
 }
 
+window.podiumHtml = podium;
 const FILTERS = [['tonight', 'Tonight'], ['all', 'All'], ['mine', 'My matches'], ['week', 'This week']];
 
 Screens.add('home', () => {
@@ -163,7 +164,7 @@ Screens.add('home', () => {
       const ap = root.querySelector('[data-approve]');
       if (ap) ap.onclick = () => Actions.approve(ap.dataset.approve);
       const rj = root.querySelector('[data-reject]');
-      if (rj) rj.onclick = () => App.go('review/' + rj.dataset.reject + '?reject=1');
+      if (rj) rj.onclick = () => rejectSheet(U.matchById(rj.dataset.reject));
     },
   };
 });

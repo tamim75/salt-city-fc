@@ -152,7 +152,20 @@ function confirmBox(o) {
   });
 }
 
-window.UI = { esc, ic, arrow, t12, dayName, dmy, dm, ago, agoLong, dayDiff, plural, player, me, isAdmin, short, pairName, av, avs,
+/* Match card (component 66:89): two pairs, the losing pair faded, score and time in the middle. */
+function matchCard(m, opts) {
+  opts = opts || {};
+  const w = winner(m);
+  const pair = (ids, side) => `<div class="mcard-pair${w && w !== side ? ' lose' : ''}">${avs(ids)}<p>${esc(pairName(ids))}</p></div>`;
+  const sub = opts.sub || (m.status === 'approved' ? t12(m.at) : '');
+  return `<a class="mcard" href="#/match/${m.id}">
+    ${pair(m.a, 'a')}
+    <div class="mcard-mid"><p class="mcard-score">${m.ga} : ${m.gb}</p>${sub ? `<p class="mcard-time">${esc(sub)}</p>` : ''}${m.status !== 'approved' ? statusLabel(m) : ''}</div>
+    ${pair(m.b, 'b')}
+  </a>`;
+}
+
+window.UI = { matchCard, esc, ic, arrow, t12, dayName, dmy, dm, ago, agoLong, dayDiff, plural, player, me, isAdmin, short, pairName, av, avs,
   liveNight, currentHost, nightMatches, played, winner, matchById, nightById, sortedMatches, matchTitle, pairKey, pairStats, playerStats,
   signed, lbl, sectionHead, topBar, statusLabel, toast, modal, confirmBox, MON, DAY };
 })();
