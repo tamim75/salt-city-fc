@@ -31,7 +31,7 @@ function signIn() {
   const view = (err) => `<div class="screen no-nav auth">
     <div class="auth-hero"><div class="shade"></div></div>
     <i class="logo auth-logo" role="img" aria-label="Salt City FC"></i>
-    <div class="auth-greet"><h1>PARTNERS IN CRIME.</h1><p>Trust ends when the match begins.</p></div>
+    <div class="auth-greet"><h1>Partners in Crime</h1><p>Trust ends when the match begins.</p></div>
     <form class="card auth-card" novalidate>
       <div class="auth-text"><h2>Sign in</h2><p>Use the email your invite was sent to.</p></div>
       <div class="auth-fields">
