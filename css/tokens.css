@@ -1,0 +1,96 @@
+/* Salt City FC design tokens.
+   Values come from the Figma file (SCFC Theme + Minimal UI library), light and dark modes. */
+:root {
+  color-scheme: light;
+  --primary: #4e79e3;
+  --primary-lighter: #dbe5fb;
+  --primary-8: rgba(78, 121, 227, 0.08);
+  --primary-16: rgba(78, 121, 227, 0.16);
+  --primary-dark: #2c3ea1;
+  --on-primary: #ffffff;
+
+  --text-primary: #212b36;
+  --text-secondary: #637381;
+  --text-disabled: #919eab;
+  --action-active: #637381;
+
+  --bg-screen: #f4f6f8;      /* background/neutral, Tamim's light screen background */
+  --bg-default: #ffffff;
+  --bg-paper: #ffffff;
+  --bg-neutral: #f4f6f8;
+  --bg-avatar: #dfe3e8;      /* global/default/bg */
+  --divider: rgba(145, 158, 171, 0.2);
+  --outline: rgba(145, 158, 171, 0.32);
+  --field-bg: rgba(145, 158, 171, 0.08);
+
+  --error: #ff5e45;
+  --error-dark: #a94130;
+  --error-16: rgba(255, 94, 69, 0.16);
+  --warning: #ffab00;
+  --warning-dark: #b76e00;
+  --warning-16: rgba(255, 171, 0, 0.16);
+  --success: #22c55e;
+  --success-dark: #118d57;
+  --success-16: rgba(34, 197, 94, 0.16);
+  --info: #00b8d9;
+  --info-dark: #006c9c;
+  --info-16: rgba(0, 184, 217, 0.16);
+
+  --shadow-card: 0 0 2px 0 rgba(145, 158, 171, 0.2), 0 12px 24px -4px rgba(145, 158, 171, 0.12);
+  --shadow-drop: drop-shadow(0 0 1px rgba(145, 158, 171, 0.2)) drop-shadow(0 12px 12px rgba(145, 158, 171, 0.12));
+  --shadow-primary: 0 8px 16px 0 rgba(105, 105, 107, 0.24);
+  --shadow-chip: 0 6px 7px rgba(33, 102, 255, 0.3);
+
+  --podium-top: #c9d7e5;
+  --podium-front: #d4dfea;
+  --podium-shine: #ffffff;
+  --scrim: rgba(22, 28, 36, 0.48);
+
+  /* Spacing ([Core] Spacing) */
+  --s-0-5: 4px; --s-1: 8px; --s-1-5: 12px; --s-2: 16px; --s-2-5: 20px;
+  --s-3: 24px; --s-4: 32px; --s-7: 56px; --s-11: 88px;
+  --radius-card: 21px;
+  --radius-box: 13px;
+  --font: 'Mulish', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --primary: #9ebff2;
+  --primary-lighter: #293880;
+  --primary-8: rgba(158, 191, 242, 0.08);
+  --primary-16: rgba(158, 191, 242, 0.16);
+  --primary-dark: #dbe5fb;
+  --on-primary: #ffffff;
+
+  --text-primary: #ffffff;
+  --text-secondary: #919eab;
+  --text-disabled: #637381;
+  --action-active: #919eab;
+
+  --bg-screen: #161c24;
+  --bg-default: #161c24;
+  --bg-paper: #212b36;
+  --bg-neutral: rgba(145, 158, 171, 0.12);
+  --bg-avatar: #dfe3e8;
+  --divider: rgba(145, 158, 171, 0.2);
+  --outline: rgba(145, 158, 171, 0.32);
+  --field-bg: rgba(145, 158, 171, 0.08);
+
+  --error: #ff7860;
+  --error-dark: #ff7860;
+  --warning: #ffd666;
+  --warning-dark: #ffd666;
+  --success: #77ed8b;
+  --success-dark: #77ed8b;
+  --info: #61f3f3;
+  --info-dark: #61f3f3;
+
+  --shadow-card: 0 0 2px 0 rgba(0, 0, 0, 0.2), 0 12px 24px -4px rgba(0, 0, 0, 0.12);
+  --shadow-drop: drop-shadow(0 0 1px rgba(0, 0, 0, 0.2)) drop-shadow(0 12px 12px rgba(0, 0, 0, 0.12));
+
+  --podium-top: #4a5868;
+  --podium-front: #34404d;
+  --podium-shine: #212b36;
+  --scrim: rgba(0, 0, 0, 0.6);
+}
