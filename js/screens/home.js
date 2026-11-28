@@ -122,7 +122,7 @@ Screens.add('home', () => {
     return ms.slice(0, 8);
   };
   const unread = st.notifications.some((n) => n.to === Store.me && !n.read);
-  const title = night ? 'Match night is live' : 'Ready for a match?';
+  const title = night ? 'Four players. countless bad decisions.' : 'Ready for a match?';
   const mineBest = stats.filter((s) => s.ids.includes(Store.me))[0];
   const rest = stats.slice(3, 6);
   const rows = rest.map((s) => rankRow(s, s === mineBest)).join('') + (mineBest && !rest.includes(mineBest) ? rankRow(mineBest, true) : '');
