@@ -215,15 +215,15 @@ create policy "members upload" on storage.objects for insert to authenticated wi
 -- ---------- Squad list ----------
 -- Put each member's real email (lowercase). Admins can add, edit and remove members later in Admin tools.
 insert into public.players (id, name, short, initials, color, role, email, setup_done) values
-  ('tamim',  'Tamim Khan',          'Tamim',  'TK', '#ff7a2f', 'admin',  'tamim@example.com',  true),
-  ('naeem',  'Naeem Ahmed',         'Naeem',  'NA', '#2f6bff', 'admin',  'naeem@example.com',  true),
-  ('haider', 'Abdul Haider Lasker', 'Haider', 'HL', '#8e5cf7', 'member', 'haider@example.com', true),
-  ('adnan',  'Adnan E Hasin',       'Adnan',  'AE', '#f5a524', 'member', 'adnan@example.com',  true),
-  ('aihan',  'Aihan Navid Nowroz',  'Aihan',  'AN', '#0bb5a5', 'member', 'aihan@example.com',  true),
-  ('akash',  'Akash Karmaker',      'Akash',  'AK', '#00a3c4', 'member', 'akash@example.com',  true),
-  ('aranna', 'Aranna Das',          'Aranna', 'AD', '#7b5cff', 'member', 'aranna@example.com', true),
-  ('galib',  'Galib Ahmed Turjo',   'Galib',  'GT', '#e0457b', 'member', 'galib@example.com',  true),
-  ('abrar',  'Md Abrarul Islam',    'Abrar',  'AI', '#5b6bff', 'member', 'abrar@example.com',  true),
-  ('minhaj', 'Minhaj ur Rahman',    'Minhaj', 'MR', '#12b886', 'member', 'minhaj@example.com', true),
-  ('tawhid', 'Tawhidul Islam',      'Tawhid', 'TI', '#3d8bfd', 'member', 'tawhid@example.com', true)
+  ('tamim',  'Tamim Khan',          'Tamim',  'TK', '#ff7a2f', 'admin',  'tamimkhan110@gmail.com',  true),
+  ('naeem',  'Naeem Ahmed',         'Naeem',  'NA', '#2f6bff', 'admin',  'naeem@mail.com',  true),
+  ('haider', 'Abdul Haider Lasker', 'Haider', 'HL', '#8e5cf7', 'member', 'haider@mail.com', true),
+  ('adnan',  'Adnan E Hasin',       'Adnan',  'AE', '#f5a524', 'member', 'adnan@mail.com',  true),
+  ('aihan',  'Aihan Navid Nowroz',  'Aihan',  'AN', '#0bb5a5', 'member', 'aihan@mail.com',  true),
+  ('akash',  'Akash Karmaker',      'Akash',  'AK', '#00a3c4', 'member', 'akash@mail.com',  true),
+  ('aranna', 'Aranna Das',          'Aranna', 'AD', '#7b5cff', 'member', 'aranna@mail.com', true),
+  ('galib',  'Galib Ahmed Turjo',   'Galib',  'GT', '#e0457b', 'member', 'galib@mail.com',  true),
+  ('abrar',  'Md Abrarul Islam',    'Abrar',  'AI', '#5b6bff', 'member', 'abrar@mail.com',  true),
+  ('minhaj', 'Minhaj ur Rahman',    'Minhaj', 'MR', '#12b886', 'member', 'minhaj@mail.com', true),
+  ('tawhid', 'Tawhidul Islam',      'Tawhid', 'TI', '#3d8bfd', 'member', 'tawhid@mail.com', true)
 on conflict (id) do nothing;
