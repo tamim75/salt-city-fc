@@ -6,8 +6,8 @@ const { esc, ic, arrow, av, avs, lbl } = U;
 
 function greeting() {
   const h = Store.now().getHours();
-  const part = h < 12 && h >= 5 ? 'MORNING' : h < 17 && h >= 12 ? 'AFTERNOON' : 'EVENING';
-  return `GOOD ${part}, ${U.me().short.toUpperCase()}`;
+  const part = h < 12 && h >= 5 ? 'Morning' : h < 17 && h >= 12 ? 'Afternoon' : 'Evening';
+  return `Good ${part}, ${U.me().short}`;
 }
 
 /* Match night card on Home. Variants follow the "Match night card · Home" component. */
@@ -122,7 +122,7 @@ Screens.add('home', () => {
     return ms.slice(0, 8);
   };
   const unread = st.notifications.some((n) => n.to === Store.me && !n.read);
-  const title = night ? 'Match night<br>is live' : 'Ready for<br>a match?';
+  const title = night ? 'Match night is live' : 'Ready for a match?';
   const mineBest = stats.filter((s) => s.ids.includes(Store.me))[0];
   const rest = stats.slice(3, 6);
   const rows = rest.map((s) => rankRow(s, s === mineBest)).join('') + (mineBest && !rest.includes(mineBest) ? rankRow(mineBest, true) : '');
