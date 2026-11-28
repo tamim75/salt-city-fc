@@ -36,9 +36,9 @@ function signIn() {
       <div class="auth-text"><h2>Sign in</h2><p>Use the email your invite was sent to.</p></div>
       <div class="auth-fields">
         ${tf({ name: 'email', label: 'Email', type: 'email', value: email, auto: 'email', mode: 'email', required: true, help: step === 'email' ? err : '', error: !!err })}
-        ${tf({ name: 'password', label: 'Password', type: 'password', auto: 'current-password', toggle: true, help: step === 'password' ? err : '', error: !!err })}
+        ${step === 'password' ? tf({ name: 'password', label: 'Password', type: 'password', auto: 'current-password', toggle: true, help: err, error: !!err }) : ''}
       </div>
-      <div class="auth-forgot-row"><button type="button" class="btn-text w7" data-forgot>Forgot password?</button></div>
+      ${step === 'password' ? `<div class="auth-forgot-row"><button type="button" class="btn-text w7" data-forgot>Forgot password?</button></div>` : ''}
       <button class="btn btn-block btn-primary" type="submit">Sign in</button>
     </form>
     ${Store.live ? '' : `<div class="auth-demo"><p>Demo mode: pick a member to try it.</p><div class="chips">${Store.state.players.slice(0, 11).map((p) => `<button class="chip-o pill" data-demo="${p.id}">${esc(p.short)}</button>`).join('')}</div></div>`}
@@ -55,7 +55,7 @@ function signIn() {
           const btn = form.querySelector('[type=submit]'); btn.disabled = true;
           try {
             email = form.email.value.trim().toLowerCase();
-            const pw = form.password.value;
+            const pw = form.password ? form.password.value : '';
             step = 'email';
             if (!/^\S+@\S+\.\S+$/.test(email)) return redraw('Enter your email, like name@example.com');
             const res = await Auth.lookup(email);
