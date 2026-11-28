@@ -29,15 +29,17 @@ function signIn() {
   let email = '';
   let member = null;
   const view = (err) => `<div class="screen no-nav auth">
-    <i class="logo-ink" role="img" aria-label="Salt City FC"></i>
-    <div class="auth-text"><h1>Salt City FC</h1><p>Members only. Sign in with the email your invite was sent to.</p></div>
-    <form class="auth-form" novalidate>
-      ${step === 'email'
-        ? tf({ name: 'email', label: 'Email', type: 'email', value: email, auto: 'email', mode: 'email', required: true, help: err, error: !!err })
-        : `<div class="auth-who">${U.av(member.id, 40, 'color')}<div class="grow"><p class="w7">${esc(member.name)}</p><p class="muted t13">${esc(email)}</p></div><button type="button" class="btn-text w7" data-change>Change</button></div>
-           ${tf({ name: 'password', label: 'Password', type: 'password', auto: 'current-password', required: true, toggle: true, help: err, error: !!err })}`}
-      <button class="btn btn-block btn-primary" type="submit">${step === 'email' ? 'Continue' : 'Sign in'}</button>
-      ${step === 'password' ? `<button type="button" class="btn-text w7 auth-forgot" data-forgot>Forgot password?</button>` : ''}
+    <div class="auth-hero"><div class="shade"></div></div>
+    <i class="logo auth-logo" role="img" aria-label="Salt City FC"></i>
+    <div class="auth-greet"><p>MEMBERS ONLY</p><h1>Welcome back<br>to the squad</h1></div>
+    <form class="card auth-card" novalidate>
+      <div class="auth-text"><h2>Sign in</h2><p>Use the email your invite was sent to.</p></div>
+      <div class="auth-fields">
+        ${tf({ name: 'email', label: 'Email', type: 'email', value: email, auto: 'email', mode: 'email', required: true, help: step === 'email' ? err : '', error: !!err })}
+        ${tf({ name: 'password', label: 'Password', type: 'password', auto: 'current-password', toggle: true, help: step === 'password' ? err : '', error: !!err })}
+      </div>
+      <div class="auth-forgot-row"><button type="button" class="btn-text w7" data-forgot>Forgot password?</button></div>
+      <button class="btn btn-block btn-primary" type="submit">Sign in</button>
     </form>
     ${Store.live ? '' : `<div class="auth-demo"><p>Demo mode: pick a member to try it.</p><div class="chips">${Store.state.players.slice(0, 11).map((p) => `<button class="chip-o pill" data-demo="${p.id}">${esc(p.short)}</button>`).join('')}</div></div>`}
     <p class="auth-foot">Not a member yet? Ask a member to nominate you.</p>
@@ -52,27 +54,26 @@ function signIn() {
           e.preventDefault();
           const btn = form.querySelector('[type=submit]'); btn.disabled = true;
           try {
-            if (step === 'email') {
-              email = form.email.value.trim().toLowerCase();
-              if (!/^\S+@\S+\.\S+$/.test(email)) return redraw('Enter your email, like name@example.com');
-              const res = await Auth.lookup(email);
-              if (!res) return redraw("This email isn't on the squad list. Ask the admin to add it.");
-              member = res;
-              if (res.has_password) { step = 'password'; return redraw(); }
-              await Auth.signInNoPassword(email, res);
-              return afterSignIn(res, true);
-            }
-            const ok = await Auth.signInPassword(email, form.password.value, member);
+            email = form.email.value.trim().toLowerCase();
+            const pw = form.password.value;
+            step = 'email';
+            if (!/^\S+@\S+\.\S+$/.test(email)) return redraw('Enter your email, like name@example.com');
+            const res = await Auth.lookup(email);
+            if (!res) return redraw("This email isn't on the squad list. Ask the admin to add it.");
+            member = res;
+            if (!res.has_password) { await Auth.signInNoPassword(email, res); return afterSignIn(res, true); }
+            step = 'password';
+            if (!pw) return redraw('Enter your password.');
+            const ok = await Auth.signInPassword(email, pw, member);
             if (!ok) return redraw('That password is not right. Try again.');
             afterSignIn(member, false);
           } catch (err) { console.error(err); redraw("Couldn't sign in. Check your connection and try again."); }
           finally { btn.disabled = false; }
         };
-        const ch = root.querySelector('[data-change]'); if (ch) ch.onclick = () => { step = 'email'; redraw(); };
-        const fg = root.querySelector('[data-forgot]'); if (fg) fg.onclick = async () => { await Auth.forgot(email); U.toast('Check your email for a link to set a new password'); };
+        const fg = root.querySelector('[data-forgot]'); if (fg) fg.onclick = async () => { const e = root.querySelector('[name=email]').value.trim().toLowerCase(); if (!/^\S+@\S+\.\S+$/.test(e)) { step = 'email'; return redraw('Enter your email first, then tap Forgot password.'); } await Auth.forgot(e); U.toast('Check your email for a link to set a new password'); };
         root.querySelectorAll('[data-demo]').forEach((b) => b.onclick = () => { Store.demoSignInAs(b.dataset.demo); afterSignIn(U.player(b.dataset.demo), false); });
       };
-      const redraw = (err) => { root.innerHTML = view(err); bind(); const i = root.querySelector('input'); if (i) i.focus(); };
+      const redraw = (err) => { root.innerHTML = view(err); bind(); const i = root.querySelector(step === 'password' ? '[name=password]' : '[name=email]'); if (i) i.focus(); };
       bind();
     },
   };
