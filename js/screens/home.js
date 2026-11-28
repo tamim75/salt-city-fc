@@ -129,9 +129,8 @@ Screens.add('home', () => {
   const cards = () => { const ms = filtered(); return ms.length ? ms.map(miniCard).join('') : `<p class="muted w6 mc-empty">No matches here yet.</p>`; };
 
   const html = `<div class="screen home">
-    <div class="hero" style="background-image:url('${esc(U.me().cover || 'assets/img/hero.jpg')}')"><div class="shade"></div></div>
+    <div class="hero"><div class="img" style="background-image:url('${esc(U.me().cover || 'assets/img/hero.jpg')}')"></div><div class="shade"></div></div>
     <header class="home-head">
-      <a href="#/profile" aria-label="Profile">${av(Store.me, 34, 'initials')}</a>
       <i class="logo" role="img" aria-label="Salt City FC"></i>
       <a class="bell" href="#/notifications" aria-label="Notifications${unread ? ', unread' : ''}">${ic('bell-bing', 32)}${unread ? '<i class="dot"></i>' : ''}</a>
     </header>
