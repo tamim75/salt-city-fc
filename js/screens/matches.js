@@ -87,13 +87,13 @@ function controls() {
 
 Screens.add('matches', () => {
   const html = `<div class="page matches">
-    ${U.topBar('All matches', { back: true })}
+    ${U.topBar('The evidence room', { back: true })}
     <label class="search">${ic('search')}<input type="search" placeholder="Search player or pair" value="${esc(F.q)}" aria-label="Search player or pair" data-q>${F.q ? `<button class="clear" data-qx aria-label="Clear search">${ic('close-circle', 20)}</button>` : ''}</label>
     <div class="stack gap-24" data-controls>${controls()}</div>
     <div class="stack gap-24" data-list>${list(apply(F))}</div>
   </div>`;
   return {
-    html, nav: 'matches', title: 'All matches',
+    html, nav: 'matches', title: 'The evidence room',
     mount(root) {
       const refresh = (all) => {
         save();

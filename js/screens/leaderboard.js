@@ -58,7 +58,7 @@ function screen(openKey) {
   const { all, shown, hidden } = compute(F);
   if (!U.pairStats().length) {
     return { html: `<div class="page lb">
-      <h1 class="t20 w7 lh30">Pair leaderboard</h1>
+      <h1 class="t20 w7 lh30">The hall of shame</h1>
       <div class="card lb-empty"><span class="nr-art">${ic('cup-star', 40)}</span><p class="t17 w7">No pairs yet</p><p class="t13 muted lh20">Pairs show up here after their first approved match.</p></div>
     </div>`, nav: 'leaderboard', title: 'Leaderboard' };
   }
@@ -67,7 +67,7 @@ function screen(openKey) {
   const n = 1 + (F.min ? 1 : 0);
   const mine = all.find((s) => s.ids.includes(Store.me));
   const html = `<div class="page lb${mine ? ' has-best' : ''}">
-    <h1 class="t20 w7 lh30">Pair leaderboard</h1>
+    <h1 class="t20 w7 lh30">The hall of shame</h1>
     ${highlights(all, F)}
     <div class="row gap-8">
       <button class="chip-o icon" data-period>${ic('calendar')}<span>${esc(periodLbl)}</span></button>

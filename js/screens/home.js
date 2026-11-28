@@ -139,11 +139,11 @@ Screens.add('home', () => {
       ${nightCard()}
       <a class="btn btn-lg btn-block btn-primary" href="#/log">${ic('add')}Log a match</a>
       ${any ? `
-      <section class="stack gap-12">${U.sectionHead('Top pairs', '#/leaderboard')}${stats.length ? podium(stats) : '<div class="card-s empty"><p>Top pairs show up once results are approved.</p></div>'}</section>
+      <section class="stack gap-12">${U.sectionHead('Partners in crime', '#/leaderboard')}${stats.length ? podium(stats) : '<div class="card-s empty"><p>Top pairs show up once results are approved.</p></div>'}</section>
       <div class="chips home-chips" role="tablist">${FILTERS.map(([k, t]) => `<button class="chip${k === filter ? ' on' : ''}" data-f="${k}" role="tab" aria-selected="${k === filter}">${t}</button>`).join('')}</div>
-      ${U.sectionHead('Recent matches', '#/matches')}
+      ${U.sectionHead('Crimes against football', '#/matches')}
       <div class="mc-strip">${cards()}</div>
-      ${stats.length > 3 || mineBest ? `<section class="stack gap-12">${U.sectionHead('Leaderboard', '#/leaderboard')}<div class="card lb-card">${rows}</div></section>` : ''}
+      ${stats.length > 3 || mineBest ? `<section class="stack gap-12">${U.sectionHead('The hall of shame', '#/leaderboard')}<div class="card lb-card">${rows}</div></section>` : ''}
       ` : `
       <div class="card new-empty">
         <span class="ne-art">${ic('bill-list', 36)}</span>
