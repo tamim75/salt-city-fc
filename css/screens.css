@@ -10,7 +10,7 @@
 :root[data-theme="dark"] { --hero-fade: rgba(22, 28, 36, 0.6); }
 .home-head { position: relative; display: flex; align-items: center; justify-content: space-between; height: 55px; margin: 55px 21px 0; }
 .home-head .av { color: #637381; }
-.home-head .logo { width: 95.35px; height: 28px; background: #fff; -webkit-mask: url(../assets/img/logo.svg) center / contain no-repeat; mask: url(../assets/img/logo.svg) center / contain no-repeat; }
+.home-head .logo { width: 119.35px; height: 28px; background: #fff; -webkit-mask: url(../assets/img/logo.svg) center / contain no-repeat; mask: url(../assets/img/logo.svg) center / contain no-repeat; }
 .home-head .bell { position: relative; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; color: #fff; border-radius: 99px; }
 .home-head .bell .dot { position: absolute; top: -0.5px; right: 2px; width: 8px; height: 8px; border: 2px solid #fff; }
 .greet { position: relative; margin: 122px 21px 0; display: flex; flex-direction: column; gap: 4px; }
@@ -92,7 +92,7 @@
 .auth-hero { position: absolute; left: 0; top: 0; width: 100%; height: 440px; overflow: hidden; background: #08101f url(../assets/img/signin.jpg) 0 -5.3px / 546.7px 445px no-repeat; }
 .auth-hero .shade { position: absolute; inset: 0;
   background: linear-gradient(172.4deg, rgba(8, 15, 31, 0.55) 6.09%, rgba(8, 15, 31, 0) 32.31%, rgba(8, 15, 31, 0.15) 47.56%, rgba(8, 15, 31, 0.55) 69.98%, var(--hero-fade) 82.95%, var(--bg-screen) 87.04%); }
-.auth-logo { position: relative; display: block; width: 130px; height: 38.17px; background: #fff; -webkit-mask: url(../assets/img/logo.svg) center / contain no-repeat; mask: url(../assets/img/logo.svg) center / contain no-repeat; }
+.auth-logo { position: relative; display: block; width: 162.7px; height: 38.17px; background: #fff; -webkit-mask: url(../assets/img/logo.svg) center / contain no-repeat; mask: url(../assets/img/logo.svg) center / contain no-repeat; }
 .auth-greet { position: relative; margin-top: 179.83px; display: flex; flex-direction: column; gap: 4px; white-space: nowrap; }
 .auth-greet p { font-size: 13px; font-weight: 700; color: rgba(255, 255, 255, 0.85); }
 .auth-greet h1 { margin: 0; font-size: 32px; font-weight: 800; line-height: 38px; letter-spacing: -0.5px; color: #fff; }
