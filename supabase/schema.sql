@@ -19,7 +19,8 @@ create table if not exists public.players (
   setup_done boolean not null default false,
   has_password boolean not null default false
 );
-create unique index if not exists players_email_active on public.players (lower(email)) where active;
+drop index if exists public.players_email_active;
+create unique index players_email_active on public.players (lower(email)) where active and email <> '';
 
 create table if not exists public.nights (
   id text primary key,

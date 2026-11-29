@@ -137,10 +137,10 @@ Screens.add('admin', (p, query) => {
 
 /* Add a member (from a passed nomination or directly). The email is what they sign in with. */
 function memberSheet({ name, email, nom }) {
-  const m = U.modal(`<div class="stack gap-8"><h3>${nom ? 'Approve and invite' : 'Add member'}</h3><p class="t14 muted lh22">They sign in with this email. Only squad emails can get in.</p></div>
+  const m = U.modal(`<div class="stack gap-8"><h3>${nom ? 'Approve and invite' : 'Add member'}</h3><p class="t14 muted lh22">They sign in with this email. Leave it empty to add them by name only. They can't sign in until you add an email.</p></div>
     <form class="stack gap-16" data-f novalidate>
       ${TF({ name: 'name', label: 'Full name', value: name || '' })}
-      ${TF({ name: 'email', label: 'Email', type: 'email', mode: 'email', value: email || '' })}
+      ${TF({ name: 'email', label: 'Email (optional)', type: 'email', mode: 'email', value: email || '' })}
       <p class="tf-help err" data-err hidden></p>
       <button class="btn btn-block btn-primary" type="submit">${nom ? 'Approve &amp; invite' : 'Add to squad'}</button>
     </form>`, { noFocus: !!name });
@@ -150,8 +150,8 @@ function memberSheet({ name, email, nom }) {
     e.preventDefault();
     const n = f.name.value.trim(), em = f.email.value.trim().toLowerCase();
     if (n.length < 2) { err.hidden = false; err.textContent = 'Add their full name.'; return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { err.hidden = false; err.textContent = 'Add a valid email address.'; return; }
-    try { await Actions.addMember({ ...(nom || {}), name: n, email: em }); m.close(); U.toast(`${n.split(' ')[0]} can now sign in with ${em}`); }
+    if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { err.hidden = false; err.textContent = 'Add a valid email address.'; return; }
+    try { await Actions.addMember({ ...(nom || {}), name: n, email: em }); m.close(); U.toast(em ? `${n.split(' ')[0]} can now sign in with ${em}` : `${n.split(' ')[0]} added to the squad`); }
     catch (x) { err.hidden = false; err.textContent = x.message || "Couldn't add them. Try again."; }
   };
 }
