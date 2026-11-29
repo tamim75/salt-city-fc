@@ -110,11 +110,11 @@ Screens.add('log/goals', () => {
       <a class="btn btn-sm btn-text" href="#/log/players">Change players</a>
     </section>
     <section class="stack gap-12">
-      <h2 class="t17 w7" style="margin:0;line-height:26px">Add proof</h2>
+      <h2 class="t17 w7" style="margin:0;line-height:26px">Add proof (optional)</h2>
       <label class="upload" data-up>${d.proof ? `<img src="${esc(d.proof)}" alt="Proof preview"><span class="up-change">Change photo</span>` : `${ic('cloud-upload', 40)}<span>Upload final score screenshot</span>`}<input type="file" accept="image/*" hidden data-file></label>
     </section>
-    <div class="bar"><button class="btn btn-block btn-primary" data-submit${d.proof ? '' : ' disabled'}>Submit result</button>
-      <p class="hint" data-hint>${d.proof ? (hostPlays ? 'The host played, so the admin approves this one.' : "Tonight's host approves it before it counts.") : 'Add the final score screenshot to submit.'}</p></div>
+    <div class="bar"><button class="btn btn-block btn-primary" data-submit>Submit result</button>
+      <p class="hint" data-hint>${hostPlays ? 'The host played, so the admin approves this one.' : "Tonight's host approves it before it counts."}</p></div>
   </div>`;
   return {
     html, title: 'Log a match',
@@ -135,11 +135,10 @@ Screens.add('log/goals', () => {
       };
       const sb = root.querySelector('[data-submit]');
       sb.onclick = async () => {
-        if (!d.proof) return;
         sb.disabled = true; sb.textContent = 'Sending...';
         try {
-          let url = d.proof;
-          if (Store.live) url = await Store.upload(dataUrlToFile(d.proof), 'proofs');
+          let url = d.proof || null;
+          if (Store.live && d.proof) url = await Store.upload(dataUrlToFile(d.proof), 'proofs');
           const m = await Actions.logMatch({ a: d.a, b: d.b, ga: d.ga, gb: d.gb, proof: url });
           draft = null;
           sessionStorage.setItem('scfc-sent', m.id);
