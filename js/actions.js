@@ -98,6 +98,7 @@ const Actions = {
   },
   canApprove(m) {
     if (!m || m.status === 'approved' || m.status === 'rejected') return false;
+    if (U.isSuper()) return true;
     if (U.isAdmin() && (m.status === 'admin' || m.status === 'waiting')) return !U.played(m, Store.me) || admins().length === 1;
     const n = U.nightById(m.night_id);
     return m.status === 'waiting' && n && n.status === 'live' && U.currentHost(n) === Store.me && !U.played(m, Store.me);

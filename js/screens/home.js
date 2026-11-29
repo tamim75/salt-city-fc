@@ -53,10 +53,10 @@ function nightCard() {
       ${hostRow}
     </section>`;
   }
-  const iHost = host === Store.me && m.status === 'waiting' && !U.played(m, Store.me);
+  const iHost = (host === Store.me && m.status === 'waiting' && !U.played(m, Store.me)) || (U.isSuper() && Actions.canApprove(m));
   const pending = m.status !== 'approved';
   const status = m.status === 'approved' ? lbl('Approved', 'success') : m.status === 'admin' ? lbl('Admin checks', 'info') : m.status === 'rejected' ? lbl('Rejected', 'error') : lbl('Waiting for host', 'warning');
-  const sub = iHost ? `${U.matchTitle(m)} · You are host` : `${U.matchTitle(m)} · ${U.agoLong(m.at)}`;
+  const sub = iHost ? `${U.matchTitle(m)} · ${host === Store.me ? 'You are host' : 'You can approve'}` : `${U.matchTitle(m)} · ${U.agoLong(m.at)}`;
   return `<section class="card nc${pending ? ' pending' : ''}">
     <div class="nc-top">${lbl('● LIVE', 'error')}<span class="muted w6">${esc(sub)}</span></div>
     <a class="nc-score" href="#/match/${m.id}">
