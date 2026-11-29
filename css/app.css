@@ -223,8 +223,11 @@ img { display: block; }
 /* ---------- Sheets, dialogs, toasts ---------- */
 .overlay { position: fixed; inset: 0; z-index: 50; background: var(--scrim); display: flex; align-items: flex-end; justify-content: center; animation: fade .15s ease-out; }
 .overlay.mid { align-items: center; padding: 20px; }
-.sheet { width: 100%; max-width: 430px; max-height: 92vh; overflow-y: auto; background: var(--bg-paper); border-radius: 24px 24px 0 0; padding: 12px 20px 32px; display: flex; flex-direction: column; gap: 24px; animation: up .2s ease-out; }
+.sheet { position: relative; width: 100%; max-width: 430px; max-height: 92vh; overflow-y: auto; background: var(--bg-paper); border-radius: 24px 24px 0 0; padding: 12px 20px 32px; display: flex; flex-direction: column; gap: 24px; animation: up .2s ease-out; }
 .sheet .grab { width: 40px; height: 4px; border-radius: 99px; background: var(--text-disabled); margin: 0 auto; flex-shrink: 0; }
+.sheet-x { position: absolute; top: 37px; right: 14px; width: 36px; height: 36px; border-radius: 99px; display: flex; align-items: center; justify-content: center; color: var(--text-secondary); background: none; border: 0; cursor: pointer; z-index: 1; }
+.sheet-x:hover { background: var(--action-hover, rgba(145, 158, 171, 0.08)); }
+.sheet > :nth-child(3) { padding-right: 40px; }
 .sheet h3 { margin: 0; font-size: 20px; font-weight: 700; line-height: 30px; }
 .sheet-actions { display: flex; gap: 12px; }
 .sheet-actions .btn { flex: 1; }

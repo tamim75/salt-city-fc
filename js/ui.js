@@ -134,7 +134,7 @@ function modal(html, opts) {
   opts = opts || {};
   const o = document.createElement('div');
   o.className = 'overlay' + (opts.dialog ? ' mid' : '');
-  o.innerHTML = opts.dialog ? `<div class="dialog" role="dialog" aria-modal="true">${html}</div>` : `<div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div>`;
+  o.innerHTML = opts.dialog ? `<div class="dialog" role="dialog" aria-modal="true">${html}</div>` : `<div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div><button type="button" class="sheet-x" data-close aria-label="Close">${ic('close', 20)}</button>${html}</div>`;
   const close = () => { o.remove(); document.removeEventListener('keydown', onKey); if (opts.onClose) opts.onClose(); };
   const onKey = (e) => { if (e.key === 'Escape') close(); };
   o.addEventListener('click', (e) => { if (e.target === o || e.target.closest('[data-close]')) close(); });
