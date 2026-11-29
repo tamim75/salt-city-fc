@@ -6,7 +6,7 @@ const U = UI;
 const { esc, ic } = U;
 
 let draft = null;
-const fresh = () => ({ a: [Store.me], b: [], target: 'a', q: '', ga: 0, gb: 0, proof: null, proofName: '' });
+const fresh = () => ({ a: [], b: [], target: 'a', q: '', ga: 0, gb: 0, proof: null, proofName: '' });
 
 function noNight() {
   const m = U.modal(`<div class="stack gap-16">
