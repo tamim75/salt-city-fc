@@ -105,9 +105,11 @@ const Store = {
   async put(table, row) {
     const rows = this.state[table];
     const i = rows.findIndex((r) => r.id === row.id);
-    if (i >= 0) rows[i] = row; else rows.push(row);
+    const exists = i >= 0;
+    if (exists) rows[i] = row; else rows.push(row);
     this.emit();
-    if (LIVE) { const { error } = await this.client.from(table).upsert(row); if (error) { console.error(error); throw error; } }
+    // Update existing rows instead of upsert: upsert also needs insert rights, which members don't have on players.
+    if (LIVE) { const { error } = exists ? await this.client.from(table).update(row).eq('id', row.id) : await this.client.from(table).insert(row); if (error) { console.error(error); throw error; } }
     else this.saveDemo();
     return row;
   },

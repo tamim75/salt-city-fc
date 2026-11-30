@@ -217,8 +217,11 @@ Screens.add('profile/edit', () => {
         const f = root.querySelector('[data-f]');
         const name = f.name.value.trim(); if (name.length < 2) { U.toast('Add your name'); return; }
         const w = name.split(/\s+/);
-        await Actions.updateProfile({ name, short: w[0], initials: (w[0][0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase(), ign: f.ign.value.trim(), photo });
-        U.toast('Profile saved'); App.back();
+        const btn = root.querySelector('[data-save]'); btn.disabled = true;
+        try {
+          await Actions.updateProfile({ name, short: w[0], initials: (w[0][0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase(), ign: f.ign.value.trim(), photo });
+          U.toast('Profile saved'); App.back();
+        } catch (x) { console.error(x); U.toast("Couldn't save your profile. Try again."); btn.disabled = false; }
       };
     },
   };
