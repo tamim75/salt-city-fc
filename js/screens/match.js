@@ -32,6 +32,67 @@ function resultCard(m) {
   </section>`;
 }
 
+/* Proof photos: one photo shows full width; several scroll sideways with the next one peeking in. */
+function gallery(list) {
+  if (!list.length) return `<div class="md-proof none">${ic('cloud-upload', 40)}<span>No proof photo</span></div>`;
+  if (list.length === 1) return `<button class="md-proof" data-zoom="0" aria-label="Open proof photo"><img src="${esc(list[0])}" alt="Final score screenshot" loading="lazy"></button>`;
+  return `<div class="md-gallery" role="list">${list.map((u, i) => `<button class="md-proof" role="listitem" data-zoom="${i}" aria-label="Open photo ${i + 1} of ${list.length}"><img src="${esc(u)}" alt="Proof photo ${i + 1}" loading="lazy"><span class="md-count">${i + 1}/${list.length}</span></button>`).join('')}</div>`;
+}
+/* Full screen viewer: pinch or double tap to zoom, swipe between photos. */
+function zoom(list, start) {
+  const o = document.createElement('div');
+  o.className = 'zoom';
+  o.innerHTML = `<button class="zoom-x" aria-label="Close">${ic('close', 24)}</button><div class="zoom-track">${list.map((u) => `<div class="zoom-item"><img src="${esc(u)}" alt="Proof photo"></div>`).join('')}</div>`;
+  document.body.appendChild(o);
+  const track = o.querySelector('.zoom-track');
+  track.scrollLeft = start * track.clientWidth;
+  const close = () => { o.remove(); document.removeEventListener('keydown', key); };
+  const key = (e) => { if (e.key === 'Escape') close(); };
+  document.addEventListener('keydown', key);
+  o.querySelector('.zoom-x').onclick = close;
+  o.querySelectorAll('.zoom-item').forEach((it) => {
+    const img = it.querySelector('img'); let s = 1, x = 0, y = 0, d0 = 0, s0 = 1, px = 0, py = 0, last = 0;
+    const set = () => { img.style.transform = `translate(${x}px, ${y}px) scale(${s})`; it.classList.toggle('zoomed', s > 1); };
+    const toggle = (cx, cy) => { if (s > 1) { s = 1; x = y = 0; } else { s = 2.5; const r = it.getBoundingClientRect(); x = (r.width / 2 - (cx - r.left)) * 1.5; y = (r.height / 2 - (cy - r.top)) * 1.5; } set(); };
+    it.addEventListener('dblclick', (e) => toggle(e.clientX, e.clientY));
+    it.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 2) { d0 = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); s0 = s; }
+      else if (e.touches.length === 1) { px = e.touches[0].clientX; py = e.touches[0].clientY; const t = Date.now(); if (t - last < 300) { e.preventDefault(); toggle(px, py); } last = t; }
+    }, { passive: false });
+    it.addEventListener('touchmove', (e) => {
+      if (e.touches.length === 2) { e.preventDefault(); const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); s = Math.min(4, Math.max(1, s0 * d / d0)); if (s === 1) x = y = 0; set(); }
+      else if (e.touches.length === 1 && s > 1) { e.preventDefault(); x += e.touches[0].clientX - px; y += e.touches[0].clientY - py; px = e.touches[0].clientX; py = e.touches[0].clientY; set(); }
+    }, { passive: false });
+  });
+}
+/* @mentions in comments: "@Short" names of squad members. */
+const squad = () => Store.state.players.filter((p) => p.active !== false);
+function mentionHtml(text) {
+  let h = esc(text);
+  squad().map((p) => p.short).sort((a, b) => b.length - a.length).forEach((n) => {
+    h = h.replace(new RegExp(`(^|\\s)@${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'g'), `$1<b class="mention">@${esc(n)}</b>`);
+  });
+  return h;
+}
+function wireMentions(f) {
+  const input = f.c; const list = f.querySelector('[data-ml]');
+  const hide = () => { list.hidden = true; list.innerHTML = ''; };
+  const query = () => { const v = input.value.slice(0, input.selectionStart); const mt = v.match(/(^|\s)@([^\s@]*)$/); return mt ? mt[2] : null; };
+  input.addEventListener('input', () => {
+    const q = query(); if (q === null) return hide();
+    const hits = squad().filter((p) => p.id !== Store.me && (p.short + ' ' + p.name).toLowerCase().includes(q.toLowerCase())).slice(0, 5);
+    if (!hits.length) return hide();
+    list.innerHTML = hits.map((p) => `<button type="button" class="mention-row" data-tag="${esc(p.short)}">${U.av(p.id, 28, 'color')}<span class="t14 w7">${esc(p.name)}</span></button>`).join('');
+    list.hidden = false;
+    list.querySelectorAll('[data-tag]').forEach((b) => b.onmousedown = (e) => {
+      e.preventDefault();
+      const pos = input.selectionStart; const before = input.value.slice(0, pos).replace(/@[^\s@]*$/, `@${b.dataset.tag} `);
+      input.value = before + input.value.slice(pos); input.focus(); input.setSelectionRange(before.length, before.length); hide();
+    });
+  });
+  input.addEventListener('blur', () => setTimeout(hide, 150));
+}
+
 Screens.add('match/:id', ({ id }) => {
   const m = U.matchById(id);
   if (!m) return { html: `<div class="page">${U.topBar('Match')}<div class="empty"><h3>Match not found</h3><p>It may have been removed by the admin.</p></div></div>`, nav: 'matches' };
@@ -45,14 +106,14 @@ Screens.add('match/:id', ({ id }) => {
     ${resultCard(m)}
     ${canAct ? `<div class="row gap-12"><button class="btn btn-outline grow" data-reject>Reject</button><button class="btn btn-primary grow" data-approve>Approve</button></div>` : ''}
     <section class="stack gap-12"><h2 class="t17 w7 lh26">Proof</h2>
-      ${m.proof ? `<button class="md-proof" data-zoom aria-label="Open proof photo"><img src="${esc(m.proof)}" alt="Final score screenshot" loading="lazy"></button>` : `<div class="md-proof none">${ic('cloud-upload', 40)}<span>No proof photo</span></div>`}
+      ${gallery(U.proofs(m))}
     </section>
     <div class="row gap-8">${reacts.map((r) => `<button class="chip-o react${r.mine ? ' on' : ''}" data-react="${r.e}" aria-pressed="${r.mine}">${r.e} ${r.n}</button>`).join('')}</div>
     <section class="stack gap-12">
       <div class="row gap-8"><h2 class="t17 w7 lh26 grow">Comments (${comments.length})</h2><span class="t12 w6 c-disabled">Wrong score? Tap Report.</span></div>
-      ${comments.length ? `<div class="card-16 md-comments">${comments.map((c) => `<div class="row gap-12" style="align-items:flex-start">${U.av(c.by, 32)}<div class="grow stack gap-4"><p><b class="t14 w7">${esc(U.short(c.by))}</b> <span class="t12 w6 c-disabled">${U.ago(c.at)}</span></p><p class="t14">${esc(c.text)}</p></div></div>`).join('')}</div>` : `<p class="t14 muted">No comments yet. Say something nice. Or not.</p>`}
+      ${comments.length ? `<div class="card-16 md-comments">${comments.map((c) => `<div class="row gap-12" style="align-items:flex-start">${U.av(c.by, 32)}<div class="grow stack gap-4"><p><b class="t14 w7">${esc(U.short(c.by))}</b> <span class="t12 w6 c-disabled">${U.ago(c.at)}</span></p><p class="t14">${mentionHtml(c.text)}</p></div></div>`).join('')}</div>` : `<p class="t14 muted">No comments yet. Say something nice. Or not.</p>`}
     </section>
-    <form class="bar md-bar" data-cform><label class="tf md-input"><input name="c" placeholder="Add a comment" autocomplete="off" maxlength="300" aria-label="Add a comment"></label><button class="btn btn-md btn-primary" type="submit">Send</button></form>
+    <form class="bar md-bar" data-cform><div class="mention-list" data-ml hidden></div><label class="tf md-input"><input name="c" placeholder="Add a comment. Type @ to tag" autocomplete="off" maxlength="300" aria-label="Add a comment"></label><button class="btn btn-md btn-primary" type="submit">Send</button></form>
   </div>`;
   return {
     html, nav: false, title: U.matchTitle(m),
@@ -63,7 +124,8 @@ Screens.add('match/:id', ({ id }) => {
       const rp = root.querySelector('[data-report]'); if (rp) rp.onclick = () => reportSheet(m);
       const ap = root.querySelector('[data-approve]'); if (ap) ap.onclick = () => Actions.approve(id);
       const rj = root.querySelector('[data-reject]'); if (rj) rj.onclick = () => rejectSheet(m);
-      const z = root.querySelector('[data-zoom]'); if (z) z.onclick = () => { const o = U.modal(`<img src="${esc(m.proof)}" alt="Proof" style="width:100%;border-radius:12px"><button class="btn btn-block btn-outline" data-close>Close</button>`, { noFocus: true }); void o; };
+      root.querySelectorAll('[data-zoom]').forEach((b) => b.onclick = () => zoom(U.proofs(m), +b.dataset.zoom));
+      wireMentions(f);
     },
   };
 });
@@ -76,7 +138,7 @@ function reviewSheet(m) {
       <div class="row"><p class="grow t15 muted">${esc(U.pairName(m.b))}</p>${U.statusLabel(m)}</div>
       <p class="t12 muted" style="margin-top:8px">Logged by ${esc(U.short(m.logged_by))} · ${U.t12(m.at)}</p>
     </div>
-    ${m.proof ? `<img class="rv-proof" src="${esc(m.proof)}" alt="Final score screenshot">` : `<div class="rv-proof none">${ic('image-add', 32, 'c-primary')}<span>Final score screenshot</span></div>`}
+    ${U.proofs(m).length ? `<img class="rv-proof" src="${esc(U.proofs(m)[0])}" alt="Final score screenshot">` : `<div class="rv-proof none">${ic('image-add', 32, 'c-primary')}<span>Final score screenshot</span></div>`}
     <div class="sheet-actions"><button class="btn btn-outline danger" data-rj>Reject</button><button class="btn btn-primary" data-ok>Approve</button></div>`, { noFocus: true });
   o.querySelector('[data-ok]').onclick = async () => { o.close(); await Actions.approve(m.id); };
   o.querySelector('[data-rj]').onclick = () => { o.close(); rejectSheet(m); };

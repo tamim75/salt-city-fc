@@ -6,7 +6,7 @@ const U = UI;
 const { esc, ic } = U;
 
 let draft = null;
-const fresh = () => ({ a: [], b: [], target: 'a', q: '', ga: 0, gb: 0, proof: null, proofName: '' });
+const fresh = () => ({ a: [], b: [], target: 'a', q: '', ga: 0, gb: 0, proofs: [] });
 
 function noNight() {
   const m = U.modal(`<div class="stack gap-16">
@@ -111,7 +111,8 @@ Screens.add('log/goals', () => {
     </section>
     <section class="stack gap-12">
       <h2 class="t17 w7" style="margin:0;line-height:26px">Add proof (optional)</h2>
-      <label class="upload" data-up>${d.proof ? `<img src="${esc(d.proof)}" alt="Proof preview"><span class="up-change">Change photo</span>` : `${ic('cloud-upload', 40)}<span>Upload final score screenshot</span>`}<input type="file" accept="image/*" hidden data-file></label>
+      ${d.proofs.length ? `<div class="up-list">${d.proofs.map((u, i) => `<div class="up-thumb"><img src="${esc(u)}" alt="Photo ${i + 1}"><button type="button" class="up-x" data-rmp="${i}" aria-label="Remove photo ${i + 1}">${ic('close', 16)}</button></div>`).join('')}<label class="up-thumb up-more" data-up aria-label="Add another photo">${ic('add', 24)}<input type="file" accept="image/*" multiple hidden data-file></label></div>`
+        : `<label class="upload" data-up>${ic('cloud-upload', 40)}<span>Upload final score screenshots</span><input type="file" accept="image/*" multiple hidden data-file></label>`}
     </section>
     <div class="bar"><button class="btn btn-block btn-primary" data-submit>Submit result</button>
       <p class="hint" data-hint>${hostPlays ? 'The host played, so the admin approves this one.' : "Tonight's host approves it before it counts."}</p></div>
@@ -127,18 +128,19 @@ Screens.add('log/goals', () => {
       root.querySelectorAll('[data-inc]').forEach((b) => b.onclick = () => { if (d[b.dataset.inc] < 30) d[b.dataset.inc]++; upd(); });
       root.querySelectorAll('[data-dec]').forEach((b) => b.onclick = () => { if (d[b.dataset.dec] > 0) d[b.dataset.dec]--; upd(); });
       root.querySelector('[data-file]').onchange = async (e) => {
-        const f = e.target.files[0]; if (!f) return;
-        if (!f.type.startsWith('image/')) { U.toast('Pick a photo or screenshot'); return; }
+        const files = [...e.target.files].filter((f) => f.type.startsWith('image/')); if (!files.length) { U.toast('Pick a photo or screenshot'); return; }
         const lab = root.querySelector('[data-up]'); lab.classList.add('busy');
-        try { d.proof = await compress(f); d.proofFile = f; App.rerender(); }
+        try { for (const f of files.slice(0, 10 - d.proofs.length)) d.proofs.push(await compress(f)); App.rerender(); }
         catch (x) { console.error(x); U.toast("Couldn't read that photo. Try another."); lab.classList.remove('busy'); }
       };
+      root.querySelectorAll('[data-rmp]').forEach((b) => b.onclick = (e) => { e.preventDefault(); d.proofs.splice(+b.dataset.rmp, 1); App.rerender(); });
       const sb = root.querySelector('[data-submit]');
       sb.onclick = async () => {
         sb.disabled = true; sb.textContent = 'Sending...';
         try {
-          let url = d.proof || null;
-          if (Store.live && d.proof) url = await Store.upload(dataUrlToFile(d.proof), 'proofs');
+          const urls = [];
+          for (const p of d.proofs) urls.push(Store.live ? await Store.upload(dataUrlToFile(p), 'proofs') : p);
+          const url = urls.length > 1 ? JSON.stringify(urls) : urls[0] || null;
           const m = await Actions.logMatch({ a: d.a, b: d.b, ga: d.ga, gb: d.gb, proof: url });
           draft = null;
           sessionStorage.setItem('scfc-sent', m.id);

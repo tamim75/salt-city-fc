@@ -11,7 +11,7 @@ const members = () => S().players.filter((p) => p.active !== false).map((p) => p
 const VOTES_TO_MOVE_HOST = 4;
 
 /* Notification settings (Settings screen). Kinds not listed here always arrive. */
-const PREF_OF = { night: 'night', approve: 'approve', admin: 'approve', comment: 'social', logged: 'social', host: 'host', hostreq: 'host', vote: 'nominations', nomination: 'nominations' };
+const PREF_OF = { night: 'night', approve: 'approve', admin: 'approve', comment: 'social', mention: 'social', logged: 'social', host: 'host', hostreq: 'host', vote: 'nominations', nomination: 'nominations' };
 const wants = (id, kind) => { const k = PREF_OF[kind]; const p = U.player(id).prefs || {}; return !k || p[k] !== false; };
 async function notify(to, kind, title, body, ref) {
   const list = Array.isArray(to) ? to : [to];
@@ -150,7 +150,9 @@ const Actions = {
     text = String(text || '').trim(); if (!text) return;
     const m = U.matchById(matchId);
     await Store.put('comments', { id: Store.uid('c'), match_id: matchId, by: Store.me, text, at: nowIso() });
-    await notify(m.a.concat(m.b, m.logged_by), 'comment', `${U.me().short} commented`, text, matchId);
+    const tagged = S().players.filter((p) => p.active !== false && new RegExp(`(^|\\s)@${p.short.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(text)).map((p) => p.id);
+    await notify(tagged, 'mention', `${U.me().short} tagged you in a comment`, text, matchId);
+    await notify(m.a.concat(m.b, m.logged_by).filter((id) => !tagged.includes(id)), 'comment', `${U.me().short} commented`, text, matchId);
   },
 
   /* ---------- Squad ----------

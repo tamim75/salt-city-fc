@@ -309,7 +309,7 @@ Screens.add('notifications', () => {
     if (n.kind === 'vote') { const v = S().nominations.find((x) => x.id === n.ref); return v && v.status === 'open' && !(Store.me in (v.votes || {})) ? `<a class="btn btn-sm btn-soft" href="#/squad?tab=nominations">Vote</a>` : ''; }
     return '';
   };
-  const href = (n) => ({ approve: 'match/', approved: 'match/', rejected: 'match/', edited: 'match/', logged: 'match/', comment: 'match/', report: 'match/', admin: U.matchById(n.ref) ? 'match/' : 'admin?s=results&', night: 'night', host: 'night', hostreq: 'night', vote: 'squad?tab=nominations', nomination: 'admin?s=members', member: 'squad' }[n.kind]);
+  const href = (n) => ({ approve: 'match/', approved: 'match/', rejected: 'match/', edited: 'match/', logged: 'match/', comment: 'match/', mention: 'match/', report: 'match/', admin: U.matchById(n.ref) ? 'match/' : 'admin?s=results&', night: 'night', host: 'night', hostreq: 'night', vote: 'squad?tab=nominations', nomination: 'admin?s=members', member: 'squad' }[n.kind]);
   const item = (n) => {
     const h = href(n); const to = !h ? '' : h.endsWith('/') ? h + n.ref : h;
     return `<div class="nt-item${n.read ? '' : ' new'}" data-nid="${n.id}" ${to ? `data-go="${esc(to)}"` : ''}>${U.av(n.from || n.to, 40)}

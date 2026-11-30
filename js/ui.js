@@ -36,6 +36,8 @@ const plural = (n, w, p) => `${n} ${n === 1 ? w : (p || w + 's')}`;
 const player = (id) => S().players.find((p) => p.id === id) || { id, name: 'Former member', short: 'Former', initials: '?', color: '#919eab' };
 const me = () => player(Store.me);
 const isAdmin = () => me().role === 'admin';
+// A match stores one photo URL, or a JSON list of URLs when there are several.
+const proofs = (m) => { const v = m && m.proof; if (!v) return []; if (v[0] === '[') { try { return JSON.parse(v).filter(Boolean); } catch (e) { return []; } } return [v]; };
 // Super admin (Tamim): can approve anything, including matches he played in.
 const isSuper = () => me().id === 'tamim';
 const short = (id) => (id === Store.me ? 'You' : player(id).short);
@@ -167,7 +169,7 @@ function matchCard(m, opts) {
   </a>`;
 }
 
-window.UI = { matchCard, esc, ic, arrow, t12, dayName, dmy, dm, ago, agoLong, dayDiff, plural, player, me, isAdmin, isSuper, short, pairName, av, avs,
+window.UI = { matchCard, esc, ic, arrow, t12, dayName, dmy, dm, ago, agoLong, dayDiff, plural, player, me, isAdmin, isSuper, proofs, short, pairName, av, avs,
   liveNight, currentHost, nightMatches, played, winner, matchById, nightById, sortedMatches, matchTitle, pairKey, pairStats, playerStats,
   signed, lbl, sectionHead, topBar, statusLabel, toast, modal, confirmBox, MON, DAY };
 })();
