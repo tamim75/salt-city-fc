@@ -194,7 +194,7 @@ const Actions = {
     const initials = (base[0][0] + (base.length > 1 ? base[base.length - 1][0] : '')).toUpperCase();
     const colors = ['#2f6bff', '#00a3c4', '#7b5cff', '#e0457b', '#ff7a2f', '#12b886', '#8e5cf7', '#f5a524'];
     const p = { id: Store.uid('u'), name: v.name.trim(), short: base[0], initials, color: colors[S().players.length % colors.length],
-      role: 'member', email: String(v.email || '').trim().toLowerCase(), photo: null, cover: null, joined_at: nowIso(), active: true,
+      role: v.guest ? 'guest' : 'member', email: String(v.email || '').trim().toLowerCase(), photo: null, cover: null, joined_at: nowIso(), active: true,
       setup_done: false, has_password: false, ign: '' };
     if (S().players.some((x) => x.active !== false && x.email && x.email.toLowerCase() === p.email)) throw new Error('That email is already in the squad.');
     await Store.put('players', p);

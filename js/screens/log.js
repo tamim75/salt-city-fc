@@ -42,7 +42,7 @@ Screens.add('log/players', () => {
     return Store.state.players.filter((p) => p.active !== false && (!q || p.name.toLowerCase().includes(q) || p.short.toLowerCase().includes(q)))
       .sort((x, y) => order(x) - order(y) || x.short.localeCompare(y.short))
       .map((p) => { const w = where(p.id); return `<div class="lp-row">${U.av(p.id, 40, 'initials')}
-        <div class="grow"><p class="t15 w7 ellipsis">${esc(p.name)}</p><p class="t13 ${w ? 'c-primary w6' : 'muted w6'}">${w ? 'Pair ' + w.toUpperCase() : 'Free'}</p></div>
+        <div class="grow"><p class="t15 w7 ellipsis">${esc(p.name)}${p.role === 'guest' ? ' ' + U.lbl('Guest', 'warning') : ''}</p><p class="t13 ${w ? 'c-primary w6' : 'muted w6'}">${w ? 'Pair ' + w.toUpperCase() : 'Free'}</p></div>
         ${w ? `<button class="btn btn-sm btn-danger-soft" data-rm="${p.id}">Remove</button>` : `<button class="btn btn-sm btn-soft" data-pick="${p.id}"${d.a.length + d.b.length >= 4 ? ' disabled' : ''}>${ic('add', 18)}Add</button>`}</div>`; }).join('') || `<p class="muted center t14" style="padding:24px 0">No one in the squad matches "${esc(d.q)}".</p>`;
   };
   const left = () => 4 - d.a.length - d.b.length;

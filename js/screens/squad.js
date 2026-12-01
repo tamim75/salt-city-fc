@@ -53,9 +53,9 @@ Screens.add('squad', (p, query) => {
     if (!list.length) return `<p class="muted center t14" style="padding:24px 0">No one in the squad matches "${esc(q)}".</p>`;
     return list.map((p) => {
       const st = U.playerStats(p.id);
-      const tag = p.id === Store.me ? (p.role === 'admin' ? 'You · Admin' : 'You') : p.role === 'admin' ? 'Admin' : '';
+      const tag = p.id === Store.me ? (p.role === 'admin' ? 'You · Admin' : 'You') : p.role === 'admin' ? 'Admin' : p.role === 'guest' ? 'Guest' : '';
       return `<a class="mem-row" href="#/member/${p.id}">${U.av(p.id, 40, 'color')}
-        <div class="grow stack gap-4"><div class="row gap-8"><p class="t15 w7 ellipsis">${esc(p.name)}</p>${tag ? U.lbl(tag, 'primary') : ''}</div><p class="t12 muted">${st.played ? `${st.won}/${st.played} wins` : 'No matches yet'}</p></div>
+        <div class="grow stack gap-4"><div class="row gap-8"><p class="t15 w7 ellipsis">${esc(p.name)}</p>${tag ? U.lbl(tag, tag === 'Guest' ? 'warning' : 'primary') : ''}</div><p class="t12 muted">${st.played ? `${st.won}/${st.played} wins` : 'No matches yet'}</p></div>
         ${ic('arrow-forward', 20, 'c-primary')}</a>`;
     }).join('');
   };
@@ -169,7 +169,7 @@ function profileBody(p, top, extra) {
       ${U.av(p.id, 80, 'color')}
       <p class="t20 w7 lh30 center">${esc(p.name)}</p>
       ${p.ign ? `<p class="t13 muted" style="margin-top:-8px">In game: ${esc(p.ign)}</p>` : ''}
-      <div class="row gap-8">${U.lbl(p.role === 'admin' ? 'Admin' : 'Member', 'primary')}${best ? U.lbl(`Best pair #${best.rank}`, 'success') : ''}</div>
+      <div class="row gap-8">${p.role === 'guest' ? U.lbl('Guest', 'warning') : U.lbl(p.role === 'admin' ? 'Admin' : 'Member', 'primary')}${best ? U.lbl(`Best pair #${best.rank}`, 'success') : ''}</div>
     </div>
     ${extra || ''}
     <div class="ps-grid">

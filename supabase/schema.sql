@@ -8,7 +8,7 @@ create table if not exists public.players (
   short text not null,
   initials text not null,
   color text not null default '#4e79e3',
-  role text not null default 'member' check (role in ('member', 'admin')),
+  role text not null default 'member' check (role in ('member', 'admin', 'guest')),
   email text not null,
   photo text,
   cover text,

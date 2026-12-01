@@ -113,9 +113,9 @@ Screens.add('admin', (p, query) => {
     <section class="stack gap-12" id="s-reports"><h2 class="t17 w7 lh26">Reported results</h2>
       ${c.reports.length ? c.reports.map(repCard).join('') : '<p class="t14 muted">No reports.</p>'}</section>
     ${night ? `<section class="stack gap-12"><h2 class="t17 w7 lh26">Tonight's host</h2><div class="host-card">${U.av(U.currentHost(night), 48, 'color')}<div class="grow"><p class="t17 w7">${esc(U.player(U.currentHost(night)).name)}</p></div><a class="btn btn-sm btn-outline" href="#/night">Change host</a></div></section>` : ''}
-    <section class="stack gap-12" id="s-manage"><div class="row gap-8"><h2 class="t17 w7 lh26 grow">Manage members</h2><button class="btn btn-sm btn-soft" data-add>${ic('add', 18)}Add member</button></div>
+    <section class="stack gap-12" id="s-manage"><div class="row gap-8"><h2 class="t17 w7 lh26 grow">Manage members</h2><button class="btn btn-sm btn-outline" data-guest>${ic('add', 18)}Add guest</button><button class="btn btn-sm btn-soft" data-add>${ic('add', 18)}Add member</button></div>
       <div class="mem-list">${members.map((x) => `<button class="mem-row" data-mm="${x.id}" style="width:100%;text-align:left">${U.av(x.id, 40, 'color')}
-        <div class="grow stack gap-4"><div class="row gap-8"><p class="t15 w7 ellipsis">${esc(x.name)}</p>${x.role === 'admin' ? U.lbl('Admin', 'primary') : ''}</div><p class="t12 muted ellipsis">${esc(x.email || 'No email yet')}</p></div>${ic('arrow-forward', 20, 'c-primary')}</button>`).join('')}</div>
+        <div class="grow stack gap-4"><div class="row gap-8"><p class="t15 w7 ellipsis">${esc(x.name)}</p>${x.role === 'admin' ? U.lbl('Admin', 'primary') : x.role === 'guest' ? U.lbl('Guest', 'warning') : ''}</div><p class="t12 muted ellipsis">${esc(x.role === 'guest' ? 'Guest player' : x.email || 'No email yet')}</p></div>${ic('arrow-forward', 20, 'c-primary')}</button>`).join('')}</div>
     </section>
   </div>`;
   return {
@@ -130,12 +130,32 @@ Screens.add('admin', (p, query) => {
       });
       root.querySelectorAll('[data-nok]').forEach((b) => b.onclick = () => { const v = S().nominations.find((x) => x.id === b.dataset.nok); memberSheet({ name: v.name, email: v.email.includes('@') ? v.email : '', nom: v }); });
       root.querySelector('[data-add]').onclick = () => memberSheet({});
+      root.querySelector('[data-guest]').onclick = () => guestSheet();
       root.querySelectorAll('[data-mm]').forEach((b) => b.onclick = () => manageSheet(U.player(b.dataset.mm)));
     },
   };
 });
 
 /* Add a member (from a passed nomination or directly). The email is what they sign in with. */
+/* Add a guest: name only, shown with a Guest tag to everyone. */
+function guestSheet() {
+  const m = U.modal(`<div class="stack gap-8"><h3>Add guest</h3><p class="t14 muted lh22">Guests play by name only. Everyone sees a Guest tag next to them.</p></div>
+    <form class="stack gap-16" data-f novalidate>
+      ${TF({ name: 'name', label: 'Guest name' })}
+      <p class="tf-help err" data-err hidden></p>
+      <button class="btn btn-block btn-primary" type="submit">Add guest</button>
+    </form>`);
+  wireFields(m);
+  const f = m.querySelector('[data-f]'); const err = m.querySelector('[data-err]');
+  f.onsubmit = async (e) => {
+    e.preventDefault();
+    const n = f.name.value.trim();
+    if (n.length < 2) { err.hidden = false; err.textContent = 'Add a name.'; return; }
+    try { await Actions.addMember({ name: n, email: '', guest: true }); m.close(); U.toast(`${n.split(' ')[0]} added as a guest`); }
+    catch (x) { err.hidden = false; err.textContent = 'Couldn\'t add the guest. Try again.'; }
+  };
+}
+
 function memberSheet({ name, email, nom }) {
   const m = U.modal(`<div class="stack gap-8"><h3>${nom ? 'Approve and invite' : 'Add member'}</h3><p class="t14 muted lh22">They sign in with this email. Leave it empty to add them by name only. They can't sign in until you add an email.</p></div>
     <form class="stack gap-16" data-f novalidate>
@@ -172,10 +192,11 @@ function manageSheet(p) {
   f.onsubmit = async (e) => {
     e.preventDefault();
     const name = f.name.value.trim(), email = f.email.value.trim().toLowerCase();
-    if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.hidden = false; err.textContent = 'Add a name and a valid email.'; return; }
+    const guest = p.role === 'guest' && !email;
+    if (name.length < 2 || (!guest && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) { err.hidden = false; err.textContent = 'Add a name and a valid email.'; return; }
     if (S().players.some((x) => x.id !== p.id && x.active !== false && (x.email || '').toLowerCase() === email)) { err.hidden = false; err.textContent = 'That email belongs to another member.'; return; }
     const w = name.split(/\s+/);
-    await Actions.updateMember(p.id, { name, short: p.name === name ? p.short : w[0], initials: (w[0][0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase(), email, role: f.admin.checked ? 'admin' : 'member' });
+    await Actions.updateMember(p.id, { name, short: p.name === name ? p.short : w[0], initials: (w[0][0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase(), email, role: f.admin.checked ? 'admin' : guest ? 'guest' : 'member' });
     m.close(); U.toast('Saved');
   };
   const rm = m.querySelector('[data-rm]');
