@@ -44,7 +44,7 @@ img { display: block; }
 .screen.has-bar { padding-bottom: 150px; }
 .pad { padding-left: 20px; padding-right: 20px; }
 
-.page { display: flex; flex-direction: column; gap: 24px; padding: 56px 20px 120px; }
+.page { display: flex; flex-direction: column; gap: 34px; padding: 55px 21px 120px; }
 .page.no-nav { padding-bottom: 40px; }
 .page.has-bar { padding-bottom: 170px; }
 .top { display: flex; align-items: center; gap: 8px; min-height: 48px; }
@@ -75,8 +75,8 @@ img { display: block; }
 /* ---------- Cards ---------- */
 .card { background: var(--bg-paper); border-radius: var(--radius-card); filter: var(--shadow-drop); }
 .card-s { background: var(--bg-paper); border-radius: var(--radius-box); box-shadow: var(--shadow-card); }
-.card-p { padding: 24px 16px; }
-.card-p16 { padding: 16px; }
+.card-p { padding: 21px; }
+.card-p16 { padding: 21px; }
 
 /* ---------- Avatar ---------- */
 .av {
@@ -224,7 +224,7 @@ img { display: block; }
 /* ---------- Sheets, dialogs, toasts ---------- */
 .overlay { position: fixed; inset: 0; z-index: 50; background: var(--scrim); display: flex; align-items: flex-end; justify-content: center; animation: fade .15s ease-out; }
 .overlay.mid { align-items: center; padding: 20px; }
-.sheet { position: relative; width: 100%; max-width: 430px; max-height: 92vh; overflow-y: auto; background: var(--bg-paper); border-radius: 24px 24px 0 0; padding: 12px 20px 32px; display: flex; flex-direction: column; gap: 24px; animation: up .2s ease-out; }
+.sheet { position: relative; width: 100%; max-width: 430px; max-height: 92vh; overflow-y: auto; background: var(--bg-paper); border-radius: 24px 24px 0 0; padding: 13px 21px 34px; display: flex; flex-direction: column; gap: 24px; animation: up .2s ease-out; }
 .sheet .grab { width: 40px; height: 4px; border-radius: 99px; background: var(--text-disabled); margin: 0 auto; flex-shrink: 0; }
 .sheet-x { position: absolute; top: 37px; right: 14px; width: 36px; height: 36px; border-radius: 99px; display: flex; align-items: center; justify-content: center; color: var(--text-secondary); background: none; border: 0; cursor: pointer; z-index: 1; }
 .sheet-x:hover { background: var(--action-hover, rgba(145, 158, 171, 0.08)); }
