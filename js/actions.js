@@ -188,6 +188,15 @@ const Actions = {
     await Store.put('nominations', { ...v, votes: { ...v.votes, [Store.me]: !!yes } });
     await this.settleNominations();
   },
+  async addGuest(name) {
+    const base = name.trim().split(/\s+/);
+    const colors = ['#2f6bff', '#00a3c4', '#7b5cff', '#e0457b', '#ff7a2f', '#12b886', '#8e5cf7', '#f5a524'];
+    const p = { id: Store.uid('u'), name: name.trim(), short: base[0], initials: (base[0][0] + (base.length > 1 ? base[base.length - 1][0] : '')).toUpperCase(),
+      color: colors[S().players.length % colors.length], role: 'guest', email: '', photo: null, cover: null, joined_at: nowIso(), active: true,
+      setup_done: false, has_password: false, ign: '' };
+    await Store.put('players', p);
+    return p;
+  },
   async addMember(v) {
     if (!U.isAdmin()) return;
     const base = v.name.trim().split(/\s+/);

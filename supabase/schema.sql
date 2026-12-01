@@ -189,6 +189,8 @@ create policy "admin delete" on public.reports for delete to authenticated using
 -- Players: admins add and edit anyone. Members edit only their own profile, and cannot make themselves admin.
 drop policy if exists "admin insert" on public.players;
 create policy "admin insert" on public.players for insert to authenticated with check (public.is_admin());
+drop policy if exists "member add guest" on public.players;
+create policy "member add guest" on public.players for insert to authenticated with check (role = 'guest' and coalesce(email, '') = '' and (public.my_player()).id is not null);
 drop policy if exists "admin update" on public.players;
 create policy "admin update" on public.players for update to authenticated using (public.is_admin()) with check (true);
 drop policy if exists "self update" on public.players;

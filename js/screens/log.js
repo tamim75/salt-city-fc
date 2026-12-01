@@ -54,6 +54,7 @@ Screens.add('log/players', () => {
     <div data-pairs>${pairs()}</div>
     <label class="search">${ic('search')}<input type="search" placeholder="Search squad" value="${esc(d.q)}" data-q aria-label="Search squad"></label>
     <div class="list" data-rows>${rows()}</div>
+    <button class="btn btn-block btn-outline" data-guest>${ic('add', 18)}Add guest</button>
     <div class="bar" data-foot>${footer()}</div>
   </div>`;
   return {
@@ -82,8 +83,27 @@ Screens.add('log/players', () => {
           redraw();
         });
         root.querySelectorAll('[data-add]').forEach((b) => b.onclick = () => { d.target = b.dataset.add; redraw(); root.querySelector('[data-q]').focus(); });
+        root.querySelector('[data-guest]').onclick = guestSheet;
         const nx = root.querySelector('[data-next]');
         nx.onclick = () => { if (!left()) App.go('log/goals'); };
+      };
+      const guestSheet = () => {
+        const m = U.modal(`<div class="stack gap-8"><h3>Add guest</h3><p class="t14 muted lh22">Guests play by name only. Everyone sees a Guest tag next to them.</p></div>
+          <form class="stack gap-16" data-f novalidate>${TF({ name: 'name', label: 'Guest name' })}<p class="tf-help err" data-err hidden></p>
+          <button class="btn btn-block btn-primary" type="submit">Add guest</button></form>`);
+        wireFields(m);
+        const f = m.querySelector('[data-f]'); const err = m.querySelector('[data-err]');
+        f.onsubmit = async (e) => {
+          e.preventDefault();
+          const n = f.name.value.trim();
+          if (n.length < 2) { err.hidden = false; err.textContent = 'Add a name.'; return; }
+          try {
+            const p = await Actions.addGuest(n); m.close();
+            let side = d.target; if (d[side].length >= 2) side = side === 'a' ? 'b' : 'a';
+            if (d[side].length < 2) { d[side].push(p.id); if (d[side].length >= 2) d.target = side === 'a' ? 'b' : 'a'; }
+            redraw(); U.toast(`${n.split(' ')[0]} added as a guest`);
+          } catch (x) { err.hidden = false; err.textContent = 'Couldn\'t add the guest. Try again.'; }
+        };
       };
       const qi = root.querySelector('[data-q]');
       qi.oninput = () => { d.q = qi.value; root.querySelector('[data-rows]').innerHTML = rows(); bind(); };
