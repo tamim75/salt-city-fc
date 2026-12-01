@@ -7,9 +7,9 @@ const { esc, ic } = U;
 const PERIODS = [['season', 'This season'], ['month', 'This month'], ['week', 'This week'], ['all', 'All time']];
 const SORTS = [['wins', 'Wins'], ['rate', 'Win rate'], ['diff', 'Goal diff'], ['scored', 'Scored']];
 const MINS = [[0, 'Any'], [3, '3+ games'], [5, '5+ games']];
-const DEF = { period: 'season', sort: 'wins', min: 3 };
-let F = (() => { try { return { ...DEF, ...JSON.parse(sessionStorage.getItem('scfc-lb') || '{}') }; } catch (e) { return { ...DEF }; } })();
-const save = () => sessionStorage.setItem('scfc-lb', JSON.stringify(F));
+const DEF = { period: 'season', sort: 'wins', min: 0 };
+let F = (() => { try { return { ...DEF, ...JSON.parse(sessionStorage.getItem('scfc-lb2') || '{}') }; } catch (e) { return { ...DEF }; } })();
+const save = () => sessionStorage.setItem('scfc-lb2', JSON.stringify(F));
 
 function since(period) {
   const n = Store.now();
